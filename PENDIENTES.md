@@ -444,9 +444,17 @@ fuente es `ventajas.html` y conviene guardarlo junto al PDF en
 entero: es exactamente lo que pasó con la Explicación y el Manual de gestión,
 que no tienen fuente y por eso no se pueden actualizar sin rehacerlos.
 
-**Cuando entre un comercio nuevo:** se añade su `<article class="form-card">`
-en la página, se actualiza la fecha, se regenera el PDF, y se pone una tarjeta
-en Actualidad. Y si se quiere, se mencionan sus cifras en el apartado de la
+**Cuando entre un comercio nuevo:** se copia una `<article class="ventaja">`
+entera y se cambian el icono, el nombre, el sector, el distintivo y la lista.
+Después se actualiza la fecha, se regenera el PDF y se pone una tarjeta en
+Actualidad.
+
+⚠ **El distintivo de la cabecera** (el óvalo verde oscuro de la derecha) es el
+mejor descuento del comercio, y lleva «hasta» cuando tiene varios. **Nunca
+debe anunciar una cifra que no esté en la lista de abajo.** Al montarlo puse
+«hasta 30 %» en Jump Park leyendo «30 minutos adicionales»: esos 30 son
+minutos, no por ciento, y habría prometido un descuento inexistente. Está
+corregido a «hasta 20 %», pero es el error fácil de repetir. Y si se quiere, se mencionan sus cifras en el apartado de la
 página «Hazte socio», que ahora cita a Gil y a Saltium como gancho.
 
 ---
