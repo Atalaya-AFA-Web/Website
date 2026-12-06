@@ -2174,21 +2174,99 @@ button:focus-visible {
 }
 
 /* ---------- 4 bis. Ventajas y descuentos para socios ----------
+   Página paginas/ventajas/.
 
-   Las tarjetas NO se estiran a la altura de la más alta. Por defecto los
-   elementos de un grid se estiran, y aquí eso dejaba a Merkal y a Décimas
-   —que tienen un solo descuento— con medio palmo de blanco debajo, al lado
-   de Librería Gil, que tiene cuatro. Cada tarjeta mide lo que mide. */
+   POR QUÉ COLUMNAS Y NO UNA REJILLA. Con `display:grid` los nueve comercios
+   quedaban descuadrados: la altura de cada fila la marcaba la tarjeta más
+   alta, así que Merkal y Décimas —un solo descuento— dejaban medio palmo de
+   blanco al lado de Librería Gil, que tiene cuatro. Con `column-count` las
+   tarjetas se colocan una debajo de otra sin dejar hueco.
 
-.ventajas-grid {
-  align-items: start;
+   El precio es que el orden visual pasa a ser por columnas: se lee hacia
+   abajo y luego se salta a la siguiente. Para una lista de comercios, donde
+   ninguno va antes que otro, es asumible. El orden del HTML no cambia, así
+   que un lector de pantalla los sigue leyendo en el orden escrito.
+
+   POR QUÉ CADA TARJETA LLEVA CABECERA. Nueve tarjetas blancas iguales no se
+   distinguían entre sí. Ahora cada una lleva una cabecera en verde claro con
+   el icono de su sector, el nombre del comercio y, a la derecha, el mejor
+   descuento que ofrece: que es lo que se viene a buscar.
+   --------------------------------------------------------------------- */
+
+.ventajas-lista {
+  column-count: 2;
+  column-gap: 20px;
 }
 
-/* Icono de sector. Va en la misma fila que la etiqueta, que es el patrón que
-   ya usa la página de Formularios; aquí además lleva fondo, porque con nueve
-   tarjetas iguales en blanco no había forma de distinguir una de otra de un
-   vistazo. Dos comercios del mismo sector comparten icono a propósito:
-   Merkal y Krack son los dos zapaterías. */
+@media (max-width: 760px) {
+  .ventajas-lista {
+    column-count: 1;
+  }
+}
+
+.ventaja {
+  /* Las tres reglas dicen lo mismo: las dos con prefijo cubren navegadores
+     viejos. Sin ellas una tarjeta se puede partir entre dos columnas. */
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  break-inside: avoid;
+  margin: 0 0 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.ventaja-cab {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 18px;
+  background: var(--green-50);
+  border-bottom: 1px solid var(--green-100);
+}
+
+.ventaja-id {
+  min-width: 0;
+}
+
+.ventaja-cab h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--green-900);
+}
+
+.ventaja-cab p {
+  margin: 2px 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green-700);
+}
+
+/* El mejor descuento del comercio, para poder comparar de un vistazo sin
+   leerse las condiciones. Lleva «hasta» cuando el comercio tiene varios y
+   ese es el mayor; nunca anuncia una cifra que no esté en la lista de abajo.
+   OJO al actualizar: el 30 de Jump Park son MINUTOS, no por ciento. */
+.ventaja-destacado {
+  flex: none;
+  margin-left: auto;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--green-800);
+  color: var(--text-inverse);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ventaja-cuerpo {
+  padding: 16px 18px 18px;
+}
 
 .ventaja-icono {
   flex: none;
@@ -2202,22 +2280,16 @@ button:focus-visible {
   color: var(--green-800);
 }
 
-/* 21 px dentro de un chip de 36: a menos tamaño los trazos de 2 px se
-   empastan y el zapato deja de parecer un zapato. Es la misma escala que
-   .doc-icon, que ya estaba resuelta en esta hoja. */
+/* 21 px dentro de un chip de 36: a menos tamaño los trazos de 1,9 px se
+   empastan y el zapato deja de parecer un zapato. */
 .ventaja-icono svg {
   width: 21px;
   height: 21px;
 }
 
-/* Lista de condiciones de cada comercio.
-   Página paginas/ventajas/. Reutiliza .form-cards y .form-card, que ya dan la
-   rejilla y la tarjeta; aquí solo se añade la lista de condiciones de cada
-   comercio, porque varios tienen tres o cuatro y en un párrafo seguido no hay
-   quien las lea. Se usa <ul> y no una tabla a propósito: Librería Gil tiene
-   cuatro descuentos distintos y a 390 px una tabla se convierte en una
-   columna ilegible. */
-
+/* El punto se dibuja, no se hereda: en este sitio ul lleva list-style:none
+   globalmente (styles.css) y las viñetas se pintan con ::before, igual que
+   en .prose. */
 .ventaja-lista {
   margin: 0;
   padding-left: 2px;
@@ -2226,9 +2298,6 @@ button:focus-visible {
   color: var(--text-main);
 }
 
-/* El punto se dibuja, no se hereda: en este sitio ul lleva list-style:none
-   globalmente (styles.css) y las viñetas se pintan con ::before, igual que
-   en .prose. Sin esto las líneas quedaban sangradas y sin marca. */
 .ventaja-lista li {
   position: relative;
   padding-left: 20px;
@@ -2254,14 +2323,10 @@ button:focus-visible {
   font-weight: 800;
 }
 
-/* El aviso del código de Krack. Va dentro de su tarjeta, pero destacado: es
-   el único descuento que exige un trámite previo, y si alguien llega a la
-   caja sin el código se queda sin él. */
+/* El aviso del código de Krack. Es el único descuento que exige un trámite
+   previo, y si alguien llega a la caja sin el código se queda sin él. */
 .ventaja-ojo {
-  list-style: none;
-  padding-left: 12px !important;
-  margin-left: 0;
-  margin-top: 12px !important;
+  margin: 13px 0 0;
   padding: 9px 12px;
   border-left: 3px solid var(--green-600);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -2269,6 +2334,6 @@ button:focus-visible {
   font-size: 0.88rem;
 }
 
-.ventaja-ojo::before {
-  display: none;
+.ventaja-ojo strong {
+  color: var(--green-900);
 }
