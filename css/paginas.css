@@ -2174,6 +2174,43 @@ button:focus-visible {
 }
 
 /* ---------- 4 bis. Ventajas y descuentos para socios ----------
+
+   Las tarjetas NO se estiran a la altura de la más alta. Por defecto los
+   elementos de un grid se estiran, y aquí eso dejaba a Merkal y a Décimas
+   —que tienen un solo descuento— con medio palmo de blanco debajo, al lado
+   de Librería Gil, que tiene cuatro. Cada tarjeta mide lo que mide. */
+
+.ventajas-grid {
+  align-items: start;
+}
+
+/* Icono de sector. Va en la misma fila que la etiqueta, que es el patrón que
+   ya usa la página de Formularios; aquí además lleva fondo, porque con nueve
+   tarjetas iguales en blanco no había forma de distinguir una de otra de un
+   vistazo. Dos comercios del mismo sector comparten icono a propósito:
+   Merkal y Krack son los dos zapaterías. */
+
+.ventaja-icono {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+/* 21 px dentro de un chip de 36: a menos tamaño los trazos de 2 px se
+   empastan y el zapato deja de parecer un zapato. Es la misma escala que
+   .doc-icon, que ya estaba resuelta en esta hoja. */
+.ventaja-icono svg {
+  width: 21px;
+  height: 21px;
+}
+
+/* Lista de condiciones de cada comercio.
    Página paginas/ventajas/. Reutiliza .form-cards y .form-card, que ya dan la
    rejilla y la tarjeta; aquí solo se añade la lista de condiciones de cada
    comercio, porque varios tienen tres o cuatro y en un párrafo seguido no hay

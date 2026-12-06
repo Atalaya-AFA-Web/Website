@@ -793,6 +793,25 @@ está el párrafo `.news-empty`, que solo hay que desmarcar quitándole `hidden`
 - [ ] **`sitemap.xml` y `robots.txt`**, para que Google indexe bien.
 - [ ] **Panel de administración.** Ver el apartado siguiente.
 
+### 9.2 Cómo se borra en el equipo de Ignacio
+
+Convención acordada el 6 de diciembre de 2026, y conviene respetarla:
+
+**Nada se borra directamente. Lo que sobre se mueve a una carpeta `borrar/`**
+dentro de la misma carpeta donde estaba. Así siempre es reversible: si se ha
+movido algo por error, se saca y ya. Vaciar esas carpetas lo hace Ignacio
+cuando quiera.
+
+Esto encaja además con cómo funcionan las herramientas: por defecto no pueden
+borrar en las carpetas conectadas (`rm` falla con «Operation not permitted»), y
+cuando se concede el permiso el borrado es **definitivo, sin papelera**.
+
+Carpetas `borrar/` creadas hasta ahora:
+
+- `05 Carnet de socio\Documentación\borrar\` — lleva una copia duplicada de
+  «Carnet de socio - Guia para las familias.pdf». El bueno, el que se descarga
+  de la web, es `Website/docs/carnet-socio-guia-familias.pdf`.
+
 ### 9.1 ⚠ Finales de línea: por qué a veces un diff sale gigante
 
 Descubierto el 26 de noviembre de 2026, al cambiar cuatro líneas de comentario
