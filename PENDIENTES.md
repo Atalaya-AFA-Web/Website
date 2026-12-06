@@ -414,6 +414,72 @@ Dos detalles de cómo está montado, por si hay que tocarlo:
   tienen el fondo casi blanco y sobre las tarjetas blancas de La AFA el círculo
   desaparecía y la cara quedaba flotando.
 
+### 0.12 ⚠ RUTINA DE LOS COMERCIOS ADHERIDOS (puesto el 6 de diciembre de 2026)
+
+La web publica los nueve comercios que hacen descuento a las familias socias,
+con sus condiciones, en `paginas/ventajas/`. **Esa lista caduca.** Los acuerdos
+no son eternos: si un comercio se va, cambia su porcentaje o deja de aplicarlo
+y aquí sigue anunciado, una familia se lleva el chasco delante del dependiente.
+Es el mismo riesgo que la convocatoria que se quedó abierta cinco semanas
+(punto 0.7), pero repartido entre nueve sitios.
+
+- [ ] **Decidir quién revisa la lista y cada cuánto.** Mi sugerencia: una vez
+      por trimestre, y siempre en septiembre antes de la compra de material
+      escolar, que es cuando más se va a usar el descuento de Gil.
+
+**Dónde está cada cosa**, porque son cuatro sitios y hay que tocarlos todos a
+la vez:
+
+| Qué | Dónde |
+| --- | --- |
+| La lista que se ve en la web | `paginas/ventajas/index.html` |
+| La fecha de «Actualizado el…» | al final de esa misma página, en `.legal-updated` |
+| El PDF descargable | `docs/ventajas-descuentos-afa-atalaya.pdf` |
+| El HTML del que sale ese PDF | fuera del repositorio — ver abajo |
+
+**Cómo se regenera el PDF.** Está hecho con el mismo método que el resto de
+documentos de la AFA: un HTML que se imprime a PDF con Chromium. El archivo
+fuente es `ventajas.html` y conviene guardarlo junto al PDF en
+`05 Carnet de socio\Documentación`. Si se pierde, hay que rehacer el diseño
+entero: es exactamente lo que pasó con la Explicación y el Manual de gestión,
+que no tienen fuente y por eso no se pueden actualizar sin rehacerlos.
+
+**Cuando entre un comercio nuevo:** se añade su `<article class="form-card">`
+en la página, se actualiza la fecha, se regenera el PDF, y se pone una tarjeta
+en Actualidad. Y si se quiere, se mencionan sus cifras en el apartado de la
+página «Hazte socio», que ahora cita a Gil y a Saltium como gancho.
+
+---
+
+### 0.13 Documentos del carnet (6 de diciembre de 2026)
+
+Se publicaron dos PDFs en `docs/`, enlazados desde la página del carnet, la de
+ventajas y la de Formularios:
+
+- `carnet-socio-guia-familias.pdf` — **guía nueva, escrita para las familias.**
+  Dos páginas: cómo pedirlo, cómo guardarlo en la pantalla de inicio del móvil
+  (con los pasos de iPhone y de Android), cómo enseñarlo en la tienda, el aviso
+  del código de Krack, qué datos lleva y qué no, y las dudas frecuentes.
+- `ventajas-descuentos-afa-atalaya.pdf` — la lista de comercios, en un folio.
+
+**Lo que NO se publicó, y por qué.** El PDF «Carnet de socio · Explicación
+2026-11-23» se queda como documento interno. No es un manual: su subtítulo es
+«Explicación para la Junta y la Asamblea» y contiene el presupuesto, la
+custodia de la firma digital, el menú del Apps Script y los acuerdos de la
+Junta. Nada de eso le sirve a una familia, y lo que sí le sirve ya está en la
+página del carnet.
+
+- [ ] **Ese documento interno está desfasado** desde el 23 de noviembre. El
+      cowork del carnet detalló las correcciones: ya hay nueve comercios
+      (decía que ninguno), el menú ahora dice «las filas seleccionadas» en
+      plural, existe un menú «Socios» nuevo, y la tabla de costes da por hecho
+      que el envío sale de la cuenta de Google de la AFA cuando hasta ahora ha
+      salido de una cuenta personal. Ignacio ha dicho que esto último se
+      corrige montando el automatismo o usando la cuenta de la AFA; cuando se
+      decida, se actualiza el documento con el texto que ya propuso el cowork.
+
+---
+
 ## 1. Corregir ya (afecta a lo que está publicado)
 
 - [x] ~~Contenido viejo publicado en `paginas/el-afa/`~~ — **neutralizado.**

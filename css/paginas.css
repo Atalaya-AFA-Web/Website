@@ -2172,3 +2172,66 @@ button:focus-visible {
   color: var(--text-soft);
   min-height: 1.4em;     /* reserva el hueco para que el texto no empuje nada */
 }
+
+/* ---------- 4 bis. Ventajas y descuentos para socios ----------
+   Página paginas/ventajas/. Reutiliza .form-cards y .form-card, que ya dan la
+   rejilla y la tarjeta; aquí solo se añade la lista de condiciones de cada
+   comercio, porque varios tienen tres o cuatro y en un párrafo seguido no hay
+   quien las lea. Se usa <ul> y no una tabla a propósito: Librería Gil tiene
+   cuatro descuentos distintos y a 390 px una tabla se convierte en una
+   columna ilegible. */
+
+.ventaja-lista {
+  margin: 0;
+  padding-left: 2px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+
+/* El punto se dibuja, no se hereda: en este sitio ul lleva list-style:none
+   globalmente (styles.css) y las viñetas se pintan con ::before, igual que
+   en .prose. Sin esto las líneas quedaban sangradas y sin marca. */
+.ventaja-lista li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.ventaja-lista li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green-600);
+}
+
+.ventaja-lista li + li {
+  margin-top: 7px;
+}
+
+.ventaja-lista strong {
+  color: var(--green-900);
+  font-weight: 800;
+}
+
+/* El aviso del código de Krack. Va dentro de su tarjeta, pero destacado: es
+   el único descuento que exige un trámite previo, y si alguien llega a la
+   caja sin el código se queda sin él. */
+.ventaja-ojo {
+  list-style: none;
+  padding-left: 12px !important;
+  margin-left: 0;
+  margin-top: 12px !important;
+  padding: 9px 12px;
+  border-left: 3px solid var(--green-600);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--green-50);
+  font-size: 0.88rem;
+}
+
+.ventaja-ojo::before {
+  display: none;
+}
